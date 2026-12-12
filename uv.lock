@@ -4,14 +4,14 @@ requires-python = ">=3.14"
 
 [[package]]
 name = "ansible"
-version = "14.6.0"
+version = "15.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansible-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/86/91/8d1eee9e7c065a60119845c2919d6762dd5b734d784ac8be1180fa5c506a/ansible-14.6.0.tar.gz", hash = "sha256:47cd013f4b6462f15b65485d09b713ae64697036733078f0623f636a94f5df45", size = 53253957, upload-time = "2026-11-04T20:12:16.828Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/72/77/28dd806b927720bed87c6e61ec0d6b87a6cf72a2e203d6b44985de367ef1/ansible-15.0.0.tar.gz", hash = "sha256:28718fc080a750eb4fabaa87e837ce8fbf692f8ce7e929f93f8d29dfc8530c43", size = 51847942, upload-time = "2026-11-17T17:42:09.05Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b0/c0/75a74f279e36569fc11626c3b7a5628dfc249c7115dc85f5c950882f46a2/ansible-14.6.0-py3-none-any.whl", hash = "sha256:a9d06a68d73a06eb4651ac7ea0c3b0ad18ddffbdb4feb745855dea70e8891e75", size = 53238676, upload-time = "2026-11-04T20:12:10.583Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/91/6480bccd0fa2c9f59adfd0f6aec75604d999dc781ac32d5343215f139293/ansible-15.0.0-py3-none-any.whl", hash = "sha256:c15fa794d926523f0794625ccc4021fe5d799eed1fd60be110e20922fc9086e1", size = 51902233, upload-time = "2026-11-17T17:42:04.303Z" },
 ]
 
 [[package]]
@@ -32,7 +32,7 @@ wheels = [
 
 [[package]]
 name = "ansible-core"
-version = "2.21.6"
+version = "2.22.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
@@ -41,9 +41,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "resolvelib" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ed/9f/c3f578633cd374db6ed981f8abc401885819e94e3d6a8548a1bd0095c575/ansible_core-2.21.6.tar.gz", hash = "sha256:3fa05b4b1af69f2fa19b49dde8edd5a23e693c2c1c3bda2d85fce73bd6cfc36d", size = 3399162, upload-time = "2026-11-02T17:33:27.104Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a0/ab/738458619153c2bd32a8d1c6da68530c1092151a3016f0879ea34998644a/ansible_core-2.22.1.tar.gz", hash = "sha256:6e6d1a811f23e811b3279ffc18d856a885647402f60d342276885ba9d5e70475", size = 3484760, upload-time = "2026-11-30T18:59:32.856Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/20/5a/9e6cc7686b40bec066211200b6c393a7a333dfcfa91aa67a07c031df87c8/ansible_core-2.21.6-py3-none-any.whl", hash = "sha256:c1fc3cbe821176ba4227b1cae8c748e1d28d42dde605e807d23c58f71b6d1a74", size = 2457874, upload-time = "2026-11-02T17:33:24.88Z" },
+    { url = "https://files.pythonhosted.org/packages/75/51/ec2ef298431b275eb26f206f71a2b8cb1bb43e83649cdbc1f6ef7ad3f459/ansible_core-2.22.1-py3-none-any.whl", hash = "sha256:12faa3d9d61e4334bc8b38be6bb896196feafd240778c119f31e901329a79b59", size = 2478965, upload-time = "2026-11-30T18:59:31.362Z" },
 ]
 
 [[package]]
@@ -407,8 +407,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ansible", specifier = "==14.6.0" },
-    { name = "molecule", specifier = "==26.11.1" },
+    { name = "ansible", specifier = "==15.0.0" },
+    { name = "molecule", specifier = "==26.12.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -566,7 +566,7 @@ wheels = [
 
 [[package]]
 name = "molecule"
-version = "26.11.1"
+version = "26.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansible-compat" },
@@ -581,9 +581,9 @@ dependencies = [
     { name = "rich" },
     { name = "wcmatch" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/19/d1/c9e0c748e2158dc58508188bc36ebbc88cdceacdfc7df77fe4b5a90b699c/molecule-26.11.1.tar.gz", hash = "sha256:34035f2852f1c0461539051ec1dd2398492c1e4f370ba507b81a781f322e4147", size = 4737608, upload-time = "2026-11-25T11:16:19.718Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/83/c7/27ff59f92bbae7ebd7549d0553edf93217909cba6562176450962c8039e6/molecule-26.12.0.tar.gz", hash = "sha256:da1121b573ca78643888ba79d73b2251fba7c1e6b038357972af4062fd987362", size = 4741517, upload-time = "2026-12-02T13:37:50.903Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c4/74/b6975aaef1f5a7b0305e8ccc7c922cae07961faeff93fa0c730a8efa6d53/molecule-26.11.1-py3-none-any.whl", hash = "sha256:dcd147fb60bb66c060e0bf6a3eaa18f34433a18254a6f56f25ac254fb7980f64", size = 163664, upload-time = "2026-11-25T11:16:17.719Z" },
+    { url = "https://files.pythonhosted.org/packages/27/8f/7055cf365d812369bf7c5318948d184d10d78b8bfe4ee9d8259926572ab3/molecule-26.12.0-py3-none-any.whl", hash = "sha256:4dc536b27e5a44b8ff3fbbb56035402cbbd6cf16da8d96f03969b4d4b8985fde", size = 163665, upload-time = "2026-12-02T13:37:48.852Z" },
 ]
 
 [[package]]
