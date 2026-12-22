@@ -106,11 +106,24 @@ actions:
       - "cron"
 
   - title: Apply Cloudflare Tunnel Update
-    shell: "docker compose -f /mnt/media-nvm/Cloudflare/docker-compose.yml up -d"
+    shell: |
+      RUNNING_IMAGE=$(docker inspect cloudflare_tunnels | jq .[0].Config.Image -r)
+      DESIRED_IMAGE=$(cat /mnt/media-nvm/Cloudflare/docker-compose.yml | grep image | tr -d ' '  | cut -f2- -d ':')
+      
+      if [[ "$RUNNING_IMAGE" == "$DESIRED_IMAGE" ]]; then
+        echo "Desired image already running..."
+      else
+        echo "Applying Cloudflare Tunnel update"
+        docker compose -f /mnt/media-nvm/Cloudflare/docker-compose.yml up -d
+      fi
+
+#    shell: "docker compose -f /mnt/media-nvm/Cloudflare/docker-compose.yml up -d"
+#    cat docker-compose.yml | grep image | tr -d ' '  | cut -f3 -d ':'
+#    docker inspect cloudflare_tunnels | jq .[0].Config.Image -r
     icon: <iconify-icon icon="devicon:cloudflare"></iconify-icon>
     timeout: 60
     execOnCron:
-      - "@weekly"
+      - "@daily"
     acls:
       - "cron"
 
