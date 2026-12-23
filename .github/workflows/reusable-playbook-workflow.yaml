@@ -42,7 +42,7 @@ jobs:
           pipx install uv
 
       - name: Sync Python environment with uv.lock
-        run: uv sync
+        run: uv sync --no-dev
 
       - name: Install ansible requirements.yml
         run: ansible-galaxy install -r playbooks/requirements.yml
