@@ -38,8 +38,8 @@ jobs:
 
       - name: Install uv (ultra-fast Python package manager)
         run: |
-          pip install pipx
-          pipx install uv
+          pip install pipx==1.22.0
+          pipx install uv==0.14.0
 
       - name: Sync Python environment with uv.lock
         run: uv sync --no-dev
