@@ -1,8 +1,15 @@
 resource "grafana_apps_notifications_receiver_v1beta1" "telegram" {
-  name = "Telegram Bot"
+  metadata {
+    uid = "notification-admins"
+  }
 
-  telegram {
-    chat_id = var.telegram_bot_chat_id
-    token   = var.telegram_bot_token
+  spec {
+    title = "Notification Admins"
+
+    telegram_v1 {
+      chat_id = var.telegram_bot_chat_id
+      token   = var.telegram_bot_token
+      uid = "telegram-bot"
+  }
   }
 }
