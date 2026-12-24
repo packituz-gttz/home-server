@@ -1,4 +1,4 @@
-resource "grafana_contact_point" "telegram" {
+resource "grafana_apps_notifications_receiver_v1beta1" "telegram" {
   name = "Telegram Bot"
 
   telegram {

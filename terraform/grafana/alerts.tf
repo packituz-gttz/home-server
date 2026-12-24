@@ -18,7 +18,7 @@ resource "grafana_rule_group" "docker_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -57,7 +57,7 @@ resource "grafana_rule_group" "docker_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -96,7 +96,7 @@ resource "grafana_rule_group" "docker_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -135,7 +135,7 @@ resource "grafana_rule_group" "docker_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -174,7 +174,7 @@ resource "grafana_rule_group" "docker_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -213,7 +213,7 @@ resource "grafana_rule_group" "docker_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -262,7 +262,7 @@ resource "grafana_rule_group" "system_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -302,7 +302,7 @@ resource "grafana_rule_group" "system_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -342,7 +342,7 @@ resource "grafana_rule_group" "system_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -382,7 +382,7 @@ resource "grafana_rule_group" "system_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -422,7 +422,7 @@ resource "grafana_rule_group" "system_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -462,7 +462,7 @@ resource "grafana_rule_group" "system_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
@@ -511,7 +511,7 @@ resource "grafana_rule_group" "network_alerts" {
     }
 
     notification_settings {
-      contact_point = grafana_contact_point.telegram.name
+      contact_point = grafana_apps_notifications_receiver_v1beta1.telegram.name
     }
 
     is_paused = false
