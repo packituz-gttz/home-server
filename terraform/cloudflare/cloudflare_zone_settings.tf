@@ -9,10 +9,12 @@ resource "cloudflare_zone_setting" "hsts" {
   setting_id = "security_header"
 
   value = {
-    enabled            = true
-    max_age            = 300
-    include_subdomains = true
-    nosniff            = true
-    preload            = false
+    strict_transport_security = {
+      enabled            = true
+      max_age            = 300
+      include_subdomains = true
+      nosniff            = true
+      preload            = false
+    }
   }
 }
