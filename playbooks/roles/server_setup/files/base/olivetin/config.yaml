@@ -39,7 +39,7 @@ actions:
     shell: "systemctl poweroff"
     arguments:
       - type: confirmation
-        title: 'Reboot?'
+        title: 'Shutdown?'
     timeout: 10
 
   - title: "Restart container service"
@@ -105,6 +105,21 @@ actions:
     acls:
       - "cron"
 
+  - title: Needs Restarting?
+    shell: |
+      dnf needs-restarting -r
+      if [[ "$?" -eq 1 ]]; then
+        echo "Restarting"
+        systemctl reboot
+        exit 0
+      fi
+      echo "No need for restarting"
+    timeout: 75
+    execOnCron:
+      - "0 2 * * SAT"
+    acls:
+      - "cron"
+
   - title: Apply Cloudflare Tunnel Update
     shell: |
       RUNNING_IMAGE=$(docker inspect cloudflare_tunnels | jq .[0].Config.Image -r)
@@ -116,10 +131,6 @@ actions:
         echo "Applying Cloudflare Tunnel update"
         docker compose -f /mnt/media-nvm/Cloudflare/docker-compose.yml up -d
       fi
-
-#    shell: "docker compose -f /mnt/media-nvm/Cloudflare/docker-compose.yml up -d"
-#    cat docker-compose.yml | grep image | tr -d ' '  | cut -f3 -d ':'
-#    docker inspect cloudflare_tunnels | jq .[0].Config.Image -r
     icon: <iconify-icon icon="devicon:cloudflare"></iconify-icon>
     timeout: 60
     execOnCron:
@@ -195,6 +206,7 @@ dashboards:
           - title: "Clean Docker Images"
           - title: "Apply Cloudflare Tunnel Update"
           - title: "Get host IP Address"
+          - title: "Needs Restarting?"
       - title: Backups
         type: fieldset
         contents:
