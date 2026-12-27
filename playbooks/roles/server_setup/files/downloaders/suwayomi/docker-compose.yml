@@ -7,13 +7,21 @@ services:
       - suwayomi.env
     volumes:
       - /mnt/media-auxiliary/Suwayomi/data:/home/suwayomi/.local/share/Tachidesk
-    ports:
-      - "4567:4567"
+#    ports:
+#      - "4567:4567"
     restart: unless-stopped
+    networks:
+      - always-online
 
   flaresolverr:
     image: ghcr.io/thephaseless/byparr:3.1.1
     container_name: flaresolverr
     environment:
       - TZ=Etc/UTC
+    networks:
+      - always-online
     restart: unless-stopped
+
+networks:
+  always-online:
+    external: true

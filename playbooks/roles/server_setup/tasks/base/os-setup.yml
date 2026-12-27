@@ -60,6 +60,10 @@
   community.docker.docker_network:
     name: sleepers
 
+- name: Setup docker network for always-online services
+  community.docker.docker_network:
+    name: always-online
+
 - name: Upgrade pip
   ansible.builtin.pip:
     name: pip

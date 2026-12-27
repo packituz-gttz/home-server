@@ -85,6 +85,18 @@ http://games.packituz.dev {
     }
 }
 
+:4567 {
+    route {
+      reverse_proxy suwayomi:4567
+    }
+}
+
+:3001 {
+    route {
+      reverse_proxy pingvin:3000
+    }
+}
+
 :80 {
     route {
       reverse_proxy jump:8080

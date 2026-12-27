@@ -9,10 +9,12 @@ services:
       - "8889:8889"
       - "8886:8886"
       - "8885:8885"
+      - "4567:4567"
     volumes:
       - /mnt/media-nvm/Sablier/Caddy/Caddyfile:/etc/caddy/Caddyfile:ro
     networks:
       - sleepers
+      - always-online
 
   sablier:
     image: "sablierapp/sablier:1.22.2"
@@ -22,7 +24,10 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - sleepers
+      - always-online
 
 networks:
   sleepers:
+    external: true
+  always-online:
     external: true
