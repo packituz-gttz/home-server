@@ -87,11 +87,10 @@ http://games.packituz.dev {
 
 :4567 {
     route {
-
       waf {
         rule_file /opt/rules.json
         rate_limit {
-            requests 500
+            requests 1500
             window 10m
             match_all_paths true
         }
@@ -103,12 +102,34 @@ http://games.packituz.dev {
 
 :3001 {
     route {
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+            requests 50
+            window 10m
+            match_all_paths false
+            paths ^/auth/
+        }
+      }
+
       reverse_proxy pingvin:3000
     }
 }
 
 :80 {
     route {
+      waf {
+        metrics_endpoint /waf_metrics
+        dashboard /waf_dashboard
+
+        rule_file /opt/rules.json
+        rate_limit {
+            requests 500
+            window 10m
+            match_all_paths true
+        }
+      }
+
       reverse_proxy jump:8080
     }
 }
