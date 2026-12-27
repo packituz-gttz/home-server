@@ -87,6 +87,16 @@ http://games.packituz.dev {
 
 :4567 {
     route {
+
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+            requests 500
+            window 10m
+            match_all_paths true
+        }
+      }
+
       reverse_proxy suwayomi:4567
     }
 }

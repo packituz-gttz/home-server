@@ -11,6 +11,7 @@
   ansible.posix.synchronize:
     src: 'sablier/caddy/Dockerfile'
     dest: /mnt/media-nvm/Sablier/Caddy
+  register: caddy_dockerfile_sync
 
 - name: Build Caddy image with sablier plugin
   community.docker.docker_image:
@@ -19,11 +20,13 @@
     build:
       path: /mnt/media-nvm/Sablier/Caddy
     source: build
+    force_source: true
+  when: caddy_dockerfile_sync.changed
 
-- name: Setup Caddy file
+- name: Copy caddy directory
   ansible.posix.synchronize:
-    src: 'sablier/caddy/Caddyfile'
-    dest: '/mnt/media-nvm/Sablier/Caddy/Caddyfile'
+    src: 'sablier/caddy/'
+    dest: '/mnt/media-nvm/Sablier/Caddy/'
 
 - name: Copy Docker-compose file
   ansible.posix.synchronize:
