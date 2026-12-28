@@ -267,6 +267,16 @@
       "tags": [
         "local"
       ]
+    },
+    {
+      "name": "Caddy WAF",
+      "url": "http://homeserver.local/waf_dashboard",
+      "description": "WAF",
+      "newtab": true,
+      "icon": "caddy.png",
+      "tags": [
+        "local"
+      ]
     }
   ]
 }
