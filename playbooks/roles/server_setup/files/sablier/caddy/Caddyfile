@@ -123,7 +123,8 @@ http://games.packituz.dev {
         rate_limit {
           requests 50
           window 10m
-          match_all_paths true
+          match_all_paths false
+          paths ^/login/
         }
       }
 
