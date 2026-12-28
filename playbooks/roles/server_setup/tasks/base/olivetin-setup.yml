@@ -40,9 +40,9 @@
       [Service]
       EnvironmentFile=/etc/olivetin.env
 
-- name: Open oliveTin por on firewall
+- name: Open oliveTin port on firewall for Caddy
   ansible.posix.firewalld:
-    port: 1337/tcp
+    port: 1338/tcp
     permanent: true
     state: enabled
     immediate: true

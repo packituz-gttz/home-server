@@ -116,11 +116,26 @@ http://games.packituz.dev {
     }
 }
 
+:1338 {
+    route {
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+          requests 50
+          window 10m
+          match_all_paths true
+        }
+      }
+
+      reverse_proxy http://host.docker.internal:1337
+    }
+}
+
 :80 {
 
     @waf path /waf_dashboard /waf_metrics*
     basic_auth @waf {
-        {$CADDY_WAF_DASHBOARD_USER} {$CADDY_WAF_DASHBOARD_PASSWORD}          # a bcrypt hash
+        {$CADDY_WAF_DASHBOARD_USER} {$CADDY_WAF_DASHBOARD_PASSWORD}
     }
 
     route {

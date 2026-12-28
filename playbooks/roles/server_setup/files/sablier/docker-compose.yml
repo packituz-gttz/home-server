@@ -10,11 +10,14 @@ services:
       - "8886:8886"
       - "8885:8885"
       - "4567:4567"
+      - "1338:1338"
     volumes:
       - /mnt/media-nvm/Sablier/Caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - /mnt/media-nvm/Sablier/Caddy/rules.json:/opt/rules.json:ro
     env_file:
       - /mnt/media-nvm/Sablier/Caddy/.env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks:
       - sleepers
       - always-online
