@@ -33,6 +33,13 @@
     src: files/sablier/docker-compose.yml
     dest: /mnt/media-nvm/Sablier
 
+- name: Create .env file
+  ansible.builtin.copy:
+    dest: /mnt/media-nvm/Sablier/Caddy/.env
+    content: |
+      CADDY_WAF_DASHBOARD_USER={{ caddy_waf_dashboard_user }}
+      CADDY_WAF_DASHBOARD_PASSWORD='{{ caddy_waf_dashboard_password }}'
+
 - name: Run Sablier and Caddy
   community.docker.docker_compose_v2:
     project_src: /mnt/media-nvm/Sablier

@@ -117,6 +117,12 @@ http://games.packituz.dev {
 }
 
 :80 {
+
+    @waf path /waf_dashboard /waf_metrics*
+    basic_auth @waf {
+        {$CADDY_WAF_DASHBOARD_USER} {$CADDY_WAF_DASHBOARD_PASSWORD}          # a bcrypt hash
+    }
+
     route {
       waf {
         metrics_endpoint /waf_metrics

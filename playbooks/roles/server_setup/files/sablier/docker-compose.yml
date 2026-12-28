@@ -13,6 +13,8 @@ services:
     volumes:
       - /mnt/media-nvm/Sablier/Caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - /mnt/media-nvm/Sablier/Caddy/rules.json:/opt/rules.json:ro
+    env_file:
+      - /mnt/media-nvm/Sablier/Caddy/.env
     networks:
       - sleepers
       - always-online
