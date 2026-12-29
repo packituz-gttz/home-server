@@ -44,7 +44,7 @@
 
 - name: Open monit port on firewall
   ansible.posix.firewalld:
-    port: 2812/tcp
+    port: 2813/tcp
     permanent: true
     state: enabled
     immediate: true

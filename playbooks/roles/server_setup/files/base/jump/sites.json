@@ -172,7 +172,7 @@
     },
     {
       "name": "Monit",
-      "url": "http://homeserver.local:2812/",
+      "url": "http://homeserver.local:2813/",
       "description": "Monit, monitoring",
       "newtab": true,
       "icon": "monit.png",

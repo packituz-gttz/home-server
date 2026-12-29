@@ -132,6 +132,21 @@ http://games.packituz.dev {
     }
 }
 
+:2813 {
+    route {
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+          requests 1500
+          window 10m
+          match_all_paths true
+        }
+      }
+
+      reverse_proxy http://host.docker.internal:2812
+    }
+}
+
 :80 {
 
     @waf path /waf_dashboard /waf_metrics*
