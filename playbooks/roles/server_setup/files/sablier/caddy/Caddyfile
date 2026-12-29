@@ -73,6 +73,16 @@ http://games.packituz.dev {
 
 :8889 {
     route {
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+          requests 50
+          window 10m
+          match_all_paths false
+          paths ^/Login/
+        }
+      }
+
       sablier http://sablier:10000 {
         group lubelogger
         session_duration 10m
