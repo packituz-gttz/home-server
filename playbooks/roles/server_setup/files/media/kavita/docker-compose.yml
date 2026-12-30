@@ -4,8 +4,12 @@ services:
     container_name: kavita
     user: "1000:1000"
     restart: unless-stopped
-    ports:
-      - "5000:5000"
     volumes:
       - /mnt/media-nvm/Kavita/config:/kavita/config
       - /mnt/media-nvm/Kavita/manga:/manga
+    networks:
+      - always-online
+
+networks:
+  always-online:
+    external: true

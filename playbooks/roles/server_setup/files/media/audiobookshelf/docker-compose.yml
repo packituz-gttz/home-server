@@ -3,8 +3,6 @@ services:
     image: ghcr.io/advplyr/audiobookshelf:3.0.1
     container_name: audiobookshelf
     restart: unless-stopped
-    ports:
-      - "13378:80"
     volumes:
       - /mnt/media-nvm/Audiobookshelf/audiobooks:/audiobooks
       - /mnt/media-nvm/Audiobookshelf/podcasts:/podcasts
@@ -12,3 +10,9 @@ services:
       - /mnt/media-nvm/Audiobookshelf/metadata:/metadata
     environment:
       - TZ='Etc/UTC'
+    networks:
+      - always-online
+
+networks:
+  always-online:
+    external: true

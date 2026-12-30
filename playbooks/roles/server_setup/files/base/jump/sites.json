@@ -49,7 +49,7 @@
       ]
     },
     {
-      "name": "Grafana",
+      "name": "Grafana Monitoring",
       "url": "https://grafana.packituz.dev/",
       "description": "Grafana Monitoring Dashboards",
       "newtab": true,
@@ -85,21 +85,21 @@
       "icon": "lubelogger.png"
     },
     {
-      "name": "Documents",
+      "name": "Documents Signing",
       "url": "https://docs.packituz.dev/",
       "description": "Document Signing Platform",
       "newtab": true,
       "icon": "docuseal.png"
     },
     {
-      "name": "Romm",
+      "name": "Roms",
       "url": "https://games.packituz.dev/",
       "description": "Game Rom Management",
       "newtab": true,
       "icon": "romm.png"
     },
     {
-      "name": "Transmission",
+      "name": "Seedbox",
       "url": "https://seedbox.packituz.dev",
       "description": "Torrent Client",
       "newtab": true,
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "name": "Grafana",
+      "name": "Grafana Monitoring",
       "url": "http://homeserver.local:3000/",
       "description": "Grafana Monitoring Dashboards",
       "newtab": true,
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "name": "Monit",
+      "name": "Monit Monitoring",
       "url": "http://homeserver.local:2813/",
       "description": "Monit, monitoring",
       "newtab": true,
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "name": "Pingvin",
+      "name": "File Sharing",
       "url": "http://homeserver.local:3001/",
       "description": "File Sharing system",
       "newtab": true,
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "name": "Romm",
+      "name": "Roms",
       "url": "http://homeserver.local:8888/",
       "description": "Game Rom Management",
       "newtab": true,
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "name": "Transmission",
+      "name": "Seedbox",
       "url": "http://homeserver.local:9091/",
       "description": "Torrent Client",
       "newtab": true,
@@ -211,25 +211,7 @@
       ]
     },
     {
-      "name": "JDownloader2",
-      "url": "https://homeserver.local:5800/",
-      "description": "Download Management Tool",
-      "newtab": true,
-      "icon": "jdownloader2.png",
-      "status": {
-        "allowed_status_codes": [
-          200,
-          302
-        ],
-        "url": "https://homeserver.local:5800/login",
-        "request_method": "GET"
-      },
-      "tags": [
-        "local"
-      ]
-    },
-    {
-      "name": "LubeLogger",
+      "name": "Cars",
       "url": "http://homeserver.local:8889/",
       "description": "Vehicle Maintenance",
       "newtab": true,
@@ -239,7 +221,7 @@
       ]
     },
     {
-      "name": "Immich",
+      "name": "Photo Album",
       "url": "http://homeserver.local:2283",
       "description": "Photo Media Management",
       "newtab": true,
@@ -250,7 +232,7 @@
     },
     {
       "name": "OliveTin",
-      "url": "http://homeserver.local:1337",
+      "url": "http://homeserver.local:1338",
       "description": "Server Actions",
       "newtab": true,
       "icon": "olivetin.webp",
@@ -259,7 +241,7 @@
       ]
     },
     {
-      "name": "Suwayomi",
+      "name": "Manga Downloader",
       "url": "http://homeserver.local:4567",
       "description": "Manga Downloader",
       "newtab": true,

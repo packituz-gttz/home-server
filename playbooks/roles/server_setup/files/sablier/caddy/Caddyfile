@@ -59,6 +59,16 @@ http://games.packituz.dev {
 
 :8888 {
     route {
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+          requests 50
+          window 10m
+          match_all_paths false
+          paths ^/login
+        }
+      }
+
       sablier http://sablier:10000 {
         group romm
         session_duration 10m
@@ -126,6 +136,7 @@ http://games.packituz.dev {
     }
 }
 
+# OliveTin
 :1338 {
     route {
       waf {
@@ -142,6 +153,7 @@ http://games.packituz.dev {
     }
 }
 
+# Monit
 :2813 {
     route {
       waf {
@@ -154,6 +166,73 @@ http://games.packituz.dev {
       }
 
       reverse_proxy http://host.docker.internal:2812
+    }
+}
+
+# Immich
+:2283 {
+    route {
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+          requests 50
+          window 10m
+          match_all_paths false
+          paths ^/auth/
+        }
+      }
+
+      reverse_proxy immich-server:2283
+    }
+}
+
+# AudioBookShelf
+:13378 {
+    route {
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+          requests 50
+          window 10m
+          match_all_paths false
+          paths ^/audiobookshelf/login
+        }
+      }
+
+      reverse_proxy audiobookshelf:80
+    }
+}
+
+# Kavita
+:5000 {
+    route {
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+          requests 50
+          window 10m
+          match_all_paths false
+          paths ^/login
+        }
+      }
+
+      reverse_proxy kavita:5000
+    }
+}
+
+# Navidrome
+:4533 {
+    route {
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+          requests 2500
+          window 10m
+          match_all_paths true
+        }
+      }
+
+      reverse_proxy navidrome:4533
     }
 }
 
