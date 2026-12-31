@@ -104,6 +104,9 @@ services:
       - '--smartctl.device=/dev/nvme0'
       - '--smartctl.device=/dev/disk/by-id/usb-QNAP_TR-002_DISK00_51323338423030353837-0:0;sat' #Auxiliary 1
       - '--smartctl.device=/dev/disk/by-id/usb-QNAP_TR-002_DISK01_51323338423030353837-0:1;sat' #Auxiliary 2
+      - '--smartctl.device=/dev/disk/by-id/usb-QNAP_TR-004_DISK02_5157384A353038353136-0:2;sat' #Disk 1
+      - '--smartctl.device=/dev/disk/by-id/usb-QNAP_TR-004_DISK01_5157384A353038353136-0:1;sat' #Disk 2
+      - '--smartctl.device=/dev/disk/by-id/usb-QNAP_TR-004_DISK00_5157384A353038353136-0:0;sat' #Disk 3
       - '--smartctl.powermode-check=standby'
     networks:
       - always-online
