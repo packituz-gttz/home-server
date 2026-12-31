@@ -57,30 +57,42 @@ http://games.packituz.dev {
     }
 }
 
+# Romm
 :8888 {
-    route {
-      waf {
-        rule_file /opt/rules.json
-        rate_limit {
-          requests 50
-          window 10m
-          match_all_paths false
-          paths ^/login
-        }
-      }
+    @romm_realtime {
+        path /ws/* /netplay/*
+    }
 
-      sablier http://sablier:10000 {
-        group romm
-        session_duration 10m
-        dynamic {
-            display_name Romm
-            theme ghost
+    handle @romm_realtime {
+        reverse_proxy http://docker.internal
+    }
+
+    handle {
+        route {
+          waf {
+            rule_file /opt/rules.json
+            rate_limit {
+              requests 50
+              window 10m
+              match_all_paths false
+              paths ^/login
+            }
+          }
+
+          sablier http://sablier:10000 {
+            group romm
+            session_duration 10m
+            dynamic {
+                display_name Romm
+                theme ghost
+            }
+          }
+          reverse_proxy romm-app:8080
         }
-      }
-      reverse_proxy romm-app:8080
     }
 }
 
+# Lubelogger
 :8889 {
     route {
       waf {
@@ -105,6 +117,7 @@ http://games.packituz.dev {
     }
 }
 
+# Suwayomi
 :4567 {
     route {
       waf {
@@ -120,6 +133,7 @@ http://games.packituz.dev {
     }
 }
 
+# Pingvin
 :3001 {
     route {
       waf {
@@ -138,20 +152,45 @@ http://games.packituz.dev {
 
 # OliveTin
 :1338 {
-    route {
-      waf {
-        rule_file /opt/rules.json
-        rate_limit {
-          requests 50
-          window 10m
-          match_all_paths false
-          paths ^/login/
-        }
-      }
+    @realtime {
+        header Connection *Upgrade*
+        header Upgrade websocket
+    }
+    @eventstream {
+        path */EventStream*
+    }
 
-      reverse_proxy http://host.docker.internal:1337
+    handle @realtime {
+        reverse_proxy http://host.docker.internal:1337
+    }
+
+    handle @eventstream {
+        reverse_proxy http://host.docker.internal:1337 {
+            flush_interval -1
+            transport http {
+                read_timeout 0
+                write_timeout 0
+            }
+        }
+    }
+
+    handle {
+        route {
+            waf {
+                rule_file /opt/rules.json
+                rate_limit {
+                    requests 50
+                    window 10m
+                    match_all_paths false
+                    paths ^/login/
+                }
+            }
+
+            reverse_proxy http://host.docker.internal:1337
+        }
     }
 }
+
 
 # Monit
 :2813 {
@@ -233,6 +272,39 @@ http://games.packituz.dev {
       }
 
       reverse_proxy navidrome:4533
+    }
+}
+
+# Jellyfin
+:8096 {
+    route {
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+          requests 5000
+          window 10m
+          match_all_paths true
+        }
+      }
+
+      reverse_proxy jellyfin:8096
+    }
+}
+
+# Grafana
+:3000 {
+    route {
+      waf {
+        rule_file /opt/rules.json
+        rate_limit {
+          requests 50
+          window 10m
+          match_all_paths false
+          paths ^/login
+        }
+      }
+
+      reverse_proxy grafana:3000
     }
 }
 

@@ -11,10 +11,11 @@
   ansible.builtin.copy:
     dest: /mnt/media-auxiliary/JDownloader2/.env
     content: |
-      WEB_AUTHENTICATION='1'
       SECURE_CONNECTION='1'
-      WEB_AUTHENTICATION_USERNAME={{ jdownloader2_username }}
-      WEB_AUTHENTICATION_PASSWORD={{ jdownloader2_password }}
+      JDOWNLOADER_HEADLESS='1'
+      MYJDOWNLOADER_EMAIL={{ jdownloader2_email }}
+      MYJDOWNLOADER_PASSWORD={{ jdownloader2_password }}
+      MYJDOWNLOADER_DEVICE_NAME='JDownloader@Docker'
 
 - name: Copy Docker-compose file
   ansible.posix.synchronize:

@@ -16,6 +16,8 @@ services:
       - "13378:13378"
       - "5000:5000"
       - "4533:4533"
+      - "8096:8096"
+      - "3000:3000"
     volumes:
       - /mnt/media-nvm/Sablier/Caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - /mnt/media-nvm/Sablier/Caddy/rules.json:/opt/rules.json:ro

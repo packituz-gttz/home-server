@@ -3,7 +3,7 @@ services:
     image: jellyfin/jellyfin:10.11.11
     container_name: jellyfin
     restart: unless-stopped
-    network_mode: host
+#    network_mode: host
     user: "0:0"
     mem_limit: 8g
     environment:
@@ -20,3 +20,9 @@ services:
     group_add:
       - ${RENDER_GID}
       - ${VIDEO_GID}
+    networks:
+      - always-online
+
+networks:
+  always-online:
+    external: true

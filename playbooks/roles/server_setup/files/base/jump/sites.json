@@ -71,6 +71,13 @@
       "icon": "joplin.jpeg"
     },
     {
+      "name": "File Sharing",
+      "url": "https://share.packituz.dev/",
+      "description": "File Sharing system",
+      "newtab": true,
+      "icon": "pingvin.png"
+    },
+    {
       "name": "Papers",
       "url": "https://papers.packituz.dev/",
       "description": "Document Manager",
@@ -104,6 +111,13 @@
       "description": "Torrent Client",
       "newtab": true,
       "icon": "transmission.png"
+    },
+    {
+      "name": "JDownloader2",
+      "url": "https://my.jdownloader.org/",
+      "description": "Download Management Tool",
+      "newtab": true,
+      "icon": "jdownloader2.png"
     },
     {
       "name": "OliveTin",
